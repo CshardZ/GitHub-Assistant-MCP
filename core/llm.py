@@ -7,13 +7,13 @@ load_dotenv()
 
 
 class LLMClient:
-    def __init__(self):
-        self.model = "gpt-4o-mini"
+    def __init__(self, model=None):
+        self.model = model or "gpt-4o-mini"
         self.client = OpenAI(
             api_key=os.getenv("OPENAI_API_KEY")
         )
 
-    def invoke(self, messages, tools=[]):
+    def send_message(self, messages, tools=[]):
         """
         Give LLM the conversation and thinking history with tools to generate next resposne
         """
@@ -21,7 +21,7 @@ class LLMClient:
         return self.client.responses.create(
             model=self.model,
             input=messages,
-            tools=[]
+            tools=tools
         )
 
     @staticmethod
@@ -31,12 +31,12 @@ class LLMClient:
         reference: https://developers.openai.com/api/docs/guides/function-calling?utm_source=chatgpt.com&api-mode=responses#defining-functions
         """
         converted_tools = []
-        for tool in tools:
+        for tool in tools.tools:
             converted_tool = {
                 "type": "function",
                 "name": tool.name,
                 "description": tool.description,
-                "parameters": tool.inputSchema,
+                "parameters": tool.input_schema,
                 "strict": False
             }
             converted_tools.append(converted_tool)
