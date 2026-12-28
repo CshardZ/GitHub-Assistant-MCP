@@ -8,9 +8,9 @@ load_dotenv()
 class GithubClient:
     def __init__(self):
         self.GITHUB_ACCESS_TOKEN = os.getenv("GITHUB_ACCESS_TOKEN")
-        self.GITHUB_REST_API_URL = "https://api.github.com"
+        self.GITHUB_RESTAPI_URL = os.getenv("GITHUB_RESTAPI_URL")
         self.client = httpx.Client(
-            base_url=self.GITHUB_REST_API_URL,
+            base_url=self.GITHUB_RESTAPI_URL,
             headers={
                 "Authorization": f"Bearer {self.GITHUB_ACCESS_TOKEN}",
             },
@@ -24,6 +24,3 @@ class GithubClient:
 
     def close(self):
         self.client.close()
-
-
-github = GithubClient()

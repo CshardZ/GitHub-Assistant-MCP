@@ -8,4 +8,5 @@ dependencies = [
     "dotenv>=0.9.9",
     "httpx>=0.29.0",
     "mcp[cli]>=2.4.1",
+    "openai>=3.76.1",
 ]
