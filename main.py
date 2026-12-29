@@ -3,6 +3,14 @@ import os
 import json
 import asyncio
 
+from rich.console import Console
+from rich.panel import Panel
+from rich.prompt import Prompt
+from rich.markdown import Markdown
+from rich.align import Align
+
+console = Console()
+
 from mcp_client import MCPClient
 from core.llm import LLMClient
 
@@ -23,9 +31,23 @@ async def main():
         # Conversation history list
         messages = []
 
+        # Simple chat banner
+        console.print(
+            Panel(
+                Align.center(
+                    "[bold cyan]GitHub Assistant MCP[/bold cyan]\n"
+                    "[dim]Your AI-powered GitHub companion[/dim]\n\n"
+                    "[yellow]Type exit/quit/end to quit.[/yellow]"
+                ),
+                border_style="cyan",
+                padding=(1, 2),
+                expand=False
+            )
+        )
+
         # Agent tool call loop
         while True:
-            user_input = input("\nYou: ")
+            user_input = Prompt.ask("\n[bold cyan]You[/bold cyan]")
 
             if user_input.lower() in ("exit", "quit", "end"):
                 break
@@ -70,15 +92,22 @@ async def main():
                 # Add all intermediate results to message history - to maintain conversation context
                 # TODO: docs say: The Responses API supports the Conversations API for persistent conversations, or you can pass a previous_response_id to chain responses together.
                 messages.extend(tool_outputs)
-                # Send the messages history back to llm to continue or conclude
+                # Send the messages history back to llm to continue or to conclude
                 response = llm_client.send_message(messages, tools=llm_tools)
                 assistant_message = response.output
 
-            print("FINAL Response Output Format: ", response)
-            print(f"\nGithub Assistant: {response.output_text}\n\n")
+            # print("FINAL Response Output Format: ", response)
+            console.print(
+                Panel(
+                    Markdown(response.output_text),
+                    title="[bold green]GitHub Assistant[/bold green]",
+                    border_style="green",
+                    padding=(1, 2)
+                )
+            )
 
-        input("\n\n\nPress enter to get full convo history")
-        print(messages)
+        # input("\n\n\nPress enter to get full convo history")
+        # print(messages)
 
 
 

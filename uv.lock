@@ -234,6 +234,7 @@ dependencies = [
     { name = "httpx" },
     { name = "mcp", extra = ["cli"] },
     { name = "openai" },
+    { name = "rich" },
 ]
 
 [package.metadata]
@@ -242,6 +243,7 @@ requires-dist = [
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "mcp", extras = ["cli"], specifier = ">=2.4.1" },
     { name = "openai", specifier = ">=3.76.1" },
+    { name = "rich", specifier = ">=15.0.0" },
 ]
 
 [[package]]
