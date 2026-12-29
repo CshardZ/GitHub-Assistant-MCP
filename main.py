@@ -13,6 +13,7 @@ console = Console()
 
 from mcp_client import MCPClient
 from core.llm import LLMClient
+from core.prompts import SYSTEM_PROMPT
 
 load_dotenv()
 
@@ -29,7 +30,12 @@ async def main():
         llm_tools = llm_client.convert_mcp_tools(mcp_tools)
 
         # Conversation history list
-        messages = []
+        messages = [
+            {
+                'role': 'system',
+                'content': SYSTEM_PROMPT
+            }
+        ]
 
         # Simple chat banner
         console.print(
