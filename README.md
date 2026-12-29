@@ -22,3 +22,9 @@ The available tools are limited and provide basic GitHub repository information.
 --- 
 
 This is a small learning project built to understand MCP architecture, tool exposure, tool discovery, and LLM-driven tool calling.
+
+
+## Screenshots
+
+![image1](./assets/screenshot1.png)
+![image2](./assets/screenshot2.png)
